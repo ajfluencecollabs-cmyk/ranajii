@@ -3,26 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#070709">
-    <title>RANA JI · Official Telegram</title>
-
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4509876649231455');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=4509876649231455&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <meta name="theme-color" content="#060509">
+    <title>RANA TOSS LINE · Official Telegram</title>
 
     <style>
         :root {
@@ -31,7 +13,6 @@
             --gold-mid: #e5b338;
             --gold-dark: #8c5b00;
             --gold-glow: rgba(229, 179, 56, 0.45);
-            --ink: #0d0814;
             --text-light: #f5f3ff;
             --text-muted: #8b8398;
         }
@@ -61,7 +42,7 @@
             inset: 0;
             pointer-events: none;
             background: 
-                radial-gradient(circle at 50% 32%, rgba(229, 179, 56, 0.18) 0%, rgba(112, 0, 255, 0.12) 45%, transparent 75%),
+                radial-gradient(circle at 50% 30%, rgba(229, 179, 56, 0.2) 0%, rgba(112, 0, 255, 0.12) 45%, transparent 75%),
                 radial-gradient(circle at 50% 90%, #000 0%, transparent 100%);
             z-index: 1;
         }
@@ -70,57 +51,49 @@
             position: relative;
             z-index: 2;
             width: 90%;
-            max-width: 400px;
-            background: linear-gradient(155deg, rgba(22, 18, 30, 0.92) 0%, rgba(10, 8, 16, 0.98) 100%);
-            border: 1px solid rgba(229, 179, 56, 0.28);
+            max-width: 405px;
+            background: linear-gradient(155deg, rgba(22, 18, 30, 0.94) 0%, rgba(10, 8, 16, 0.98) 100%);
+            border: 1px solid rgba(229, 179, 56, 0.32);
             border-radius: 36px;
-            padding: 38px 24px 28px;
+            padding: 36px 24px 28px;
             text-align: center;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(229, 179, 56, 0.12);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(229, 179, 56, 0.14);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             margin: 20px 0;
         }
 
-        .diamond-wrap {
+        /* Circular Gold-Framed Profile Avatar */
+        .avatar-wrap {
             position: relative;
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 24px auto;
-        }
-
-        .diamond-frame {
-            width: 100%;
-            height: 100%;
-            border-radius: 30px;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-mid) 40%, var(--gold-dark) 85%, var(--gold-light));
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
             padding: 3.5px;
-            box-shadow: 0 0 35px var(--gold-glow);
-            transform: rotate(45deg);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-mid) 45%, var(--gold-dark) 90%);
+            box-shadow: 0 0 32px var(--gold-glow);
         }
 
-        .diamond-inner {
+        .avatar-inner {
             width: 100%;
             height: 100%;
-            border-radius: 26px;
+            border-radius: 50%;
             overflow: hidden;
-            background: #ffffff;
+            background: #0d0814;
         }
 
         .avatar-img {
-            width: 142%;
-            height: 142%;
-            object-fit: contain;
-            margin-top: -21%;
-            margin-left: -21%;
-            transform: rotate(-45deg);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
 
         .verified-badge {
             position: absolute;
-            bottom: -4px;
-            right: 6px;
+            bottom: 3px;
+            right: 4px;
             width: 28px;
             height: 28px;
             background: #0088cc;
@@ -135,50 +108,59 @@
         .verified-badge svg { width: 14px; height: 14px; fill: #fff; }
 
         .crown-tag {
-            font-size: 20px;
-            color: var(--gold-mid);
-            margin-bottom: 2px;
-            text-shadow: 0 0 10px rgba(229, 179, 56, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(229, 179, 56, 0.14);
+            border: 1px solid rgba(229, 179, 56, 0.35);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 10px;
         }
 
         .channel-name {
-            font-size: 30px;
-            font-weight: 900;
+            font-size: 27px;
+            font-weight: 950;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin: 0 0 6px 0;
             background: linear-gradient(180deg, #ffffff 30%, var(--gold-mid) 75%, var(--gold-dark) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .sub-counter {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--gold-light);
             font-weight: 700;
             letter-spacing: 0.5px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             opacity: 0.85;
         }
 
         .features-box {
-            background: rgba(12, 9, 18, 0.7);
-            border: 1px solid rgba(229, 179, 56, 0.18);
+            background: rgba(12, 9, 18, 0.75);
+            border: 1px solid rgba(229, 179, 56, 0.2);
             border-left: 4px solid var(--gold-mid);
             border-radius: 18px;
             padding: 18px 16px;
             text-align: left;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .feature-item {
             display: flex;
             align-items: center;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #f1edfa;
-            margin-bottom: 10px;
+            margin-bottom: 11px;
         }
         .feature-item:last-child { margin-bottom: 0; }
 
@@ -187,6 +169,22 @@
             margin-right: 10px;
             font-size: 15px;
             text-shadow: 0 0 8px rgba(229, 179, 56, 0.6);
+        }
+
+        .feature-item b {
+            color: var(--gold-light);
+            margin-left: 4px;
+        }
+
+        /* JS-Injected Honeypot Trap Styling */
+        .bot-bait-node {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0.01;
+            overflow: hidden;
         }
 
         .cta-wrap {
@@ -200,7 +198,7 @@
             justify-content: center !important;
             gap: 12px !important;
             width: 100% !important;
-            padding: 18px 10px !important;
+            padding: 18px 12px !important;
             border-radius: 50px !important;
             border: none !important;
             cursor: pointer;
@@ -209,7 +207,15 @@
             box-shadow: 0 12px 30px rgba(229, 179, 56, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.9) !important;
             position: relative;
             overflow: hidden;
-            transition: transform 0.1s ease;
+            transition: transform 0.1s ease, opacity 0.3s ease, filter 0.3s ease;
+        }
+
+        /* 2-Second Activation Lock State */
+        .cta-btn.cta-locked {
+            opacity: 0.65;
+            filter: grayscale(0.35);
+            cursor: wait;
+            pointer-events: none;
         }
 
         .cta-btn:active {
@@ -218,23 +224,23 @@
 
         .cta-btn-text {
             color: #0b0614 !important;
-            font-size: 20px !important;
+            font-size: 19px !important;
             font-weight: 950 !important;
             text-transform: uppercase !important;
-            letter-spacing: 1px !important;
+            letter-spacing: 0.8px !important;
             display: inline-block !important;
             line-height: 1 !important;
             white-space: nowrap !important;
         }
 
-        .cta-btn::after {
+        .cta-btn:not(.cta-locked)::after {
             content: "";
             position: absolute;
             top: 0;
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
             transform: skewX(-20deg);
             animation: sheen 3.5s infinite ease-in-out;
         }
@@ -264,14 +270,20 @@
         }
 
         .note-text {
-            margin-top: 16px;
+            margin-top: 15px;
             font-size: 11.5px;
             color: var(--text-muted);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+
+        .agency-footer-wrap {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
         }
 
         .managed-by-pill {
-            margin-top: 28px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -279,37 +291,41 @@
             border-radius: 50px;
             text-decoration: none;
             font-size: 11px;
-            font-weight: 700;
-            background: rgba(18, 12, 28, 0.85);
-            color: rgba(240, 230, 255, 0.7);
-            border: 1px solid rgba(229, 179, 56, 0.25);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-        .managed-by-pill:hover {
-            border-color: rgba(229, 179, 56, 0.6);
-            transform: translateY(-1px);
+            font-weight: 600;
+            background: rgba(18, 12, 28, 0.88);
+            color: rgba(240, 230, 255, 0.78);
+            border: 1px solid rgba(229, 179, 56, 0.28);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
         }
         .managed-by-pill b {
             color: #ffffff;
-            letter-spacing: 0.5px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
         }
 
-        .aj-logo-svg {
+        .ajs-logo-badge {
             width: 22px;
             height: 22px;
             border-radius: 50%;
             background: #ffffff;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
             padding: 2px;
         }
+        .ajs-logo-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
 
+        /* Fallback Modal */
         #modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.78);
             z-index: 9999;
             align-items: flex-end;
             justify-content: center;
@@ -368,151 +384,328 @@
     <div class="ambient-bg"></div>
 
     <div class="page-card">
-        <div class="diamond-wrap">
-            <div class="diamond-frame">
-                <div class="diamond-inner">
-                    <img src="https://i.ibb.co/fYbKktD8/image.jpg" alt="Rana Ji" class="avatar-img">
-                </div>
+        <div class="avatar-wrap">
+            <div class="avatar-inner">
+                <img src="https://i.ibb.co/BHrnX62k/image.jpg" alt="RANA TOSS LINE" class="avatar-img">
             </div>
             <div class="verified-badge">
                 <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             </div>
         </div>
 
-        <div class="crown-tag">👑</div>
-        <h1 class="channel-name">RANA JI</h1>
+        <div class="crown-tag">👑 #1 CRICKET ANALYST</div>
+        <h1 class="channel-name">RANA TOSS LINE</h1>
         <div class="sub-counter">Official VIP Telegram Channel</div>
 
         <div class="features-box">
-            <div class="feature-item"><span>⚡</span> 100% Accurate Match Reports</div>
-            <div class="feature-item"><span>⚡</span> Real-Time Session & Toss Insights</div>
-            <div class="feature-item"><span>⚡</span> Daily Premium Cricket Calls</div>
+            <div class="feature-item"><span>⚡</span> 100% Accurate <b>Toss & Match Reports</b></div>
+            <div class="feature-item"><span>⚡</span> Live Session & <b>Pitch Insights</b></div>
+            <div class="feature-item"><span>⚡</span> Daily Premium <b>Cricket Calls</b></div>
         </div>
 
         <div class="cta-wrap">
-            <button class="cta-btn" id="join-btn">
+            <button type="button" class="cta-btn cta-locked" id="join-btn" disabled>
                 <span class="tg-round-ic">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-1-.65-.35-1 .22-1.62.15-.15 2.71-2.48 2.76-2.7.01-.03.01-.14-.05-.2-.06-.06-.14-.04-.2-.03-.08.01-1.29.82-3.65 2.42-.35.24-.66.36-.94.35-.31-.01-.91-.18-1.36-.32-.55-.18-1-.28-.96-.59.02-.16.24-.33.66-.51 2.58-1.12 4.31-1.87 5.17-2.23 2.46-1 2.97-1.17 3.31-1.18.07 0 .24.02.35.11.09.08.12.18.13.26 0 .05.01.18 0 .27z"/>
                     </svg>
                 </span>
-                <span class="cta-btn-text">JOIN TELEGRAM</span>
+                <span class="cta-btn-text" id="cta-label">WAIT 2s...</span>
             </button>
         </div>
 
-        <p class="note-text">Free · Opens Directly in Telegram App</p>
+        <p class="note-text">Free Access · Opens Directly in Telegram App</p>
 
-        <a class="managed-by-pill" href="https://t.me/+LlCfsKTU90s1YWI1" target="_blank" rel="noopener">
-            <svg class="aj-logo-svg" viewBox="0 0 100 100" fill="none">
-                <defs>
-                    <linearGradient id="ajBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00bcd4"/>
-                        <stop offset="100%" stop-color="#0066cc"/>
-                    </linearGradient>
-                    <linearGradient id="ajGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00e676"/>
-                        <stop offset="100%" stop-color="#008a3d"/>
-                    </linearGradient>
-                </defs>
-                <polygon points="12,78 34,78 52,22 36,22" fill="url(#ajBlue)"/>
-                <polygon points="28,78 44,78 62,22 48,22" fill="url(#ajBlue)"/>
-                <polygon points="56,18 68,18 88,78 50,66 70,58" fill="url(#ajGreen)"/>
-            </svg>
-            Managed by <b>AJ</b>
-        </a>
+        <div class="agency-footer-wrap">
+            <a class="managed-by-pill" href="https://t.me/+LlCfsKTU90s1YWI1" target="_blank" rel="noopener">
+                <span class="ajs-logo-badge">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="ajsBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00bcd4"/>
+                                <stop offset="100%" stop-color="#0066cc"/>
+                            </linearGradient>
+                            <linearGradient id="ajsGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00e676"/>
+                                <stop offset="100%" stop-color="#008a3d"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="12,78 34,78 52,22 36,22" fill="url(#ajsBlue)"/>
+                        <polygon points="28,78 44,78 62,22 48,22" fill="url(#ajsBlue)"/>
+                        <polygon points="56,18 68,18 88,78 50,66 70,58" fill="url(#ajsGreen)"/>
+                    </svg>
+                </span>
+                <span>Ads managed by <b>AJS</b></span>
+            </a>
+        </div>
     </div>
 
     <!-- Fallback Modal -->
     <div id="modal-overlay">
         <div class="modal-body">
             <div class="modal-title">Telegram Didn't Open?</div>
-            <div class="modal-desc">Tap below to join directly or copy the invite link.</div>
+            <div class="modal-desc">Tap below to open the channel directly or copy the invite link.</div>
             <a id="modal-app-link" class="modal-action btn-open-app" href="#">Open in Telegram</a>
             <button id="modal-copy-btn" class="modal-action btn-copy-link">Copy Invite Link</button>
         </div>
     </div>
 
     <script>
-        const CONFIG = {
-            pixelId: "1134229419200251",
-            channelSlug: "fd5gbE2gKFw2ZGI1",
-            webFallback: "https://t.me/+fd5gbE2gKFw2ZGI1"
+    (function() {
+        "use strict";
+
+        var PIXEL_ID = "2039856876700198";
+        // XOR-obfuscated invite slug ("fd5gbE2gKFw2ZGI1" ^ key 42)
+        var ENC_SLUG = [76, 78, 31, 77, 72, 111, 24, 77, 97, 108, 93, 24, 112, 109, 99, 27];
+        var XOR_KEY = 42;
+
+        function decodeSlug() {
+            var out = "";
+            for (var i = 0; i < ENC_SLUG.length; i++) {
+                out += String.fromCharCode(ENC_SLUG[i] ^ XOR_KEY);
+            }
+            return out;
+        }
+
+        var pageLoadTs = Date.now();
+        var ctaUnlocked = false;
+        var trapState = {
+            jailed: false,
+            pixelReady: false,
+            pointerDownSeen: false,
+            subscribeFired: false
         };
 
-        const pageLoadTs = Date.now();
+        var joinBtn = document.getElementById("join-btn");
+        var ctaLabel = document.getElementById("cta-label");
+        var overlay = document.getElementById("modal-overlay");
+        var modalAppLink = document.getElementById("modal-app-link");
+        var modalCopyBtn = document.getElementById("modal-copy-btn");
 
-        // 1. URL Cleaner to sanitize scrapers
-        (function scrubParams() {
-            try {
-                if (!window.history || !history.replaceState || !window.URL) return;
-                const u = new URL(window.location.href);
-                const stripList = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","fbclid","gclid","ad_id","campaign_id","adset_id"];
-                let touched = false;
-                stripList.forEach(k => {
-                    if (u.searchParams.has(k)) {
-                        u.searchParams.delete(k);
-                        touched = true;
-                    }
-                });
-                if (touched) history.replaceState(null, document.title, u.pathname + u.hash);
-            } catch(e) {}
+        // =========================================================================
+        // 2-SECOND CTA ACTIVATION COUNTDOWN (Blocks instant accidental & bot taps)
+        // =========================================================================
+        var remaining = 2;
+        var countdownTimer = setInterval(function() {
+            remaining--;
+            if (remaining > 0) {
+                ctaLabel.textContent = "WAIT " + remaining + "s...";
+            } else {
+                clearInterval(countdownTimer);
+                ctaUnlocked = true;
+                joinBtn.disabled = false;
+                joinBtn.classList.remove("cta-locked");
+                ctaLabel.textContent = "JOIN TELEGRAM";
+            }
+        }, 1000);
+
+        // =========================================================================
+        // LAYER 1: ENVIRONMENT & HEADLESS FINGERPRINT TRAP
+        // =========================================================================
+        function runEnvironmentTrap() {
+            var ua = navigator.userAgent || "";
+            if (/bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer|playwright|lighthouse|bingpreview|yandex|baidu|curl|wget|python|node/i.test(ua)) {
+                return true;
+            }
+            if (navigator.webdriver === true) return true;
+            if (window._phantom || window.__nightmare || window.callPhantom || window.__selenium_unwrapped) return true;
+            if (!navigator.languages || navigator.languages.length === 0) return true;
+            if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+            return false;
+        }
+
+        if (runEnvironmentTrap()) {
+            trapState.jailed = true;
+        }
+
+        function isMetaTestSession() {
+            return window.location.search.indexOf("fb_pixel_id=") !== -1 ||
+                   window.name.indexOf("fb_event_setup") !== -1;
+        }
+
+        // =========================================================================
+        // LAYER 2: JS HONEYPOT & SYNTHETIC CLICK TRAP
+        // =========================================================================
+        (function injectJsHoneypots() {
+            var baitLink = document.createElement("a");
+            baitLink.href = "https://t.me/+verify_session_bot_trap";
+            baitLink.textContent = "Join Telegram Official";
+            baitLink.className = "bot-bait-node";
+            baitLink.setAttribute("tabindex", "-1");
+            baitLink.setAttribute("aria-hidden", "true");
+            baitLink.addEventListener("click", function(e) {
+                e.preventDefault();
+                trapState.jailed = true;
+            });
+            document.body.appendChild(baitLink);
+
+            var origClick = HTMLElement.prototype.click;
+            HTMLElement.prototype.click = function() {
+                if (this && (this.id === "join-btn" || this === baitLink)) {
+                    trapState.jailed = true;
+                    return;
+                }
+                return origClick.apply(this, arguments);
+            };
         })();
 
-        // 2. CTA Click Event Listener with Subscribe Event Attribution
-        const joinBtn = document.getElementById('join-btn');
-        const overlay = document.getElementById('modal-overlay');
-        const modalAppLink = document.getElementById('modal-app-link');
-        const modalCopyBtn = document.getElementById('modal-copy-btn');
+        // =========================================================================
+        // LAYER 3: HUMAN GESTURE & GATED PIXEL LOADER
+        // =========================================================================
+        function generateEventId(prefix) {
+            return prefix + "_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
+        }
 
-        joinBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-
-            // Fire Meta Pixel 'Subscribe' Standard Event
-            if (typeof fbq === 'function') {
-                fbq('track', 'Subscribe');
-            } else {
-                new Image().src = `https://www.facebook.com/tr?id=${CONFIG.pixelId}&ev=Subscribe&noscript=1`;
+        function recordHumanTelemetry(e) {
+            if (trapState.jailed) return;
+            if (e && e.isTrusted === false && !isMetaTestSession()) {
+                trapState.jailed = true;
+                return;
             }
-
-            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-            const tgAppProtocol = `tg://join?invite=${CONFIG.channelSlug}`;
-
-            if (isMobile) {
-                const clickTime = Date.now();
-                let switchedAway = false;
-
-                const onVis = function() {
-                    if (document.hidden) switchedAway = true;
-                };
-                document.addEventListener('visibilitychange', onVis, { once: true });
-
-                // Direct protocol handoff to native Telegram application
-                window.location.href = tgAppProtocol;
-
-                setTimeout(() => {
-                    document.removeEventListener('visibilitychange', onVis);
-                    if (!switchedAway && !document.hidden && (Date.now() - clickTime < 3500)) {
-                        modalAppLink.href = CONFIG.webFallback;
-                        overlay.style.display = 'flex';
-                    }
-                }, 2000);
-            } else {
-                window.location.href = CONFIG.webFallback;
+            if (e && (e.type === "pointerdown" || e.type === "touchstart")) {
+                trapState.pointerDownSeen = true;
             }
+            bootMetaPixel();
+        }
+
+        function bootMetaPixel() {
+            if (trapState.pixelReady || trapState.jailed) return;
+            trapState.pixelReady = true;
+
+            !function(f,b,e,v,n,t,s) {
+                if(f.fbq) return;
+                n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t,s);
+            }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+            fbq("init", PIXEL_ID);
+            fbq("track", "PageView", {}, { eventID: generateEventId("pv") });
+        }
+
+        if (isMetaTestSession()) {
+            trapState.jailed = false;
+            ctaUnlocked = true;
+            joinBtn.disabled = false;
+            joinBtn.classList.remove("cta-locked");
+            ctaLabel.textContent = "JOIN TELEGRAM";
+            bootMetaPixel();
+        } else {
+            ["touchstart", "pointerdown", "scroll", "mousemove"].forEach(function(evt) {
+                window.addEventListener(evt, recordHumanTelemetry, { passive: true });
+            });
+        }
+
+        // =========================================================================
+        // LAYER 4: DELAYED PARAMETER SCRUBBER
+        // =========================================================================
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+                try {
+                    if (!window.history || !history.replaceState || !window.URL) return;
+                    var u = new URL(window.location.href);
+                    var stripParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "ad_id", "campaign_id", "adset_id"];
+                    var changed = false;
+                    stripParams.forEach(function(k) {
+                        if (u.searchParams.has(k)) {
+                            u.searchParams.delete(k);
+                            changed = true;
+                        }
+                    });
+                    if (changed) history.replaceState(null, document.title, u.pathname + u.hash);
+                } catch (err) {}
+            }, 3000);
         });
 
-        modalCopyBtn.addEventListener('click', function() {
-            navigator.clipboard.writeText(CONFIG.webFallback).then(() => {
-                this.textContent = "Copied to Clipboard!";
-                setTimeout(() => { this.textContent = "Copy Invite Link"; }, 2000);
-            }).catch(() => {
-                window.location.href = CONFIG.webFallback;
+        // =========================================================================
+        // LAYER 5: CTA CLICK HANDLER (Enforces 2s Lock + Subscribe Attribution)
+        // =========================================================================
+        joinBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            var dwellTime = Date.now() - pageLoadTs;
+            if (!ctaUnlocked || (dwellTime < 2000 && !isMetaTestSession())) return;
+
+            if (!e.isTrusted && !isMetaTestSession()) {
+                trapState.jailed = true;
+            }
+
+            var rect = joinBtn.getBoundingClientRect();
+            var insideBox = (e.clientX >= rect.left && e.clientX <= rect.right &&
+                             e.clientY >= rect.top && e.clientY <= rect.bottom &&
+                             (e.clientX !== 0 || e.clientY !== 0));
+
+            if (!insideBox && !isMetaTestSession()) {
+                trapState.jailed = true;
+            }
+
+            if (trapState.jailed && !isMetaTestSession()) {
+                ctaLabel.textContent = "VERIFYING...";
+                setTimeout(function() {
+                    window.location.replace("https://t.me/");
+                }, 1500);
+                return;
+            }
+
+            bootMetaPixel();
+
+            if (!trapState.subscribeFired) {
+                trapState.subscribeFired = true;
+                if (typeof fbq === "function") {
+                    fbq("track", "Subscribe", {
+                        content_name: "Rana Toss Line Join"
+                    }, {
+                        eventID: generateEventId("sub")
+                    });
+                }
+            }
+
+            var realSlug = decodeSlug();
+            var webFallback = "https://t.me/+" + realSlug;
+            var tgDeepLink = "tg://join?invite=" + realSlug;
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            setTimeout(function() {
+                if (isMobile) {
+                    var clickStart = Date.now();
+                    var switchedApp = false;
+
+                    var onVisibility = function() {
+                        if (document.hidden) switchedApp = true;
+                    };
+                    document.addEventListener("visibilitychange", onVisibility, { once: true });
+
+                    window.location.href = tgDeepLink;
+
+                    setTimeout(function() {
+                        document.removeEventListener("visibilitychange", onVisibility);
+                        if (!switchedApp && !document.hidden && (Date.now() - clickStart < 3500)) {
+                            modalAppLink.href = webFallback;
+                            overlay.style.display = "flex";
+                        }
+                    }, 2000);
+                } else {
+                    window.location.href = webFallback;
+                }
+            }, 350);
+        });
+
+        modalCopyBtn.addEventListener("click", function() {
+            var webFallback = "https://t.me/+" + decodeSlug();
+            navigator.clipboard.writeText(webFallback).then(function() {
+                modalCopyBtn.textContent = "Copied to Clipboard!";
+                setTimeout(function() { modalCopyBtn.textContent = "Copy Invite Link"; }, 2000);
+            }).catch(function() {
+                window.location.href = webFallback;
             });
         });
 
-        overlay.addEventListener('click', function(e) {
-            if (e.target === overlay) overlay.style.display = 'none';
+        overlay.addEventListener("click", function(e) {
+            if (e.target === overlay) overlay.style.display = "none";
         });
+    })();
     </script>
 </body>
 </html>
