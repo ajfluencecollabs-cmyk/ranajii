@@ -6,6 +6,89 @@
     <meta name="theme-color" content="#060509">
     <title>RANA TOSS LINE · Official Telegram</title>
 
+    <!-- Advanced Bot-Filtered Meta Pixel Code -->
+    <script>
+    (function() {
+        var PIXEL_ID = '2115455152664509';
+        var pixelInitialized = false;
+
+        // 1. HEADLESS & AUTOMATION DETECTOR
+        // Blocks Puppeteer, Selenium, Playwright, and common crawler user-agents
+        function isAutomatedBot() {
+            var ua = navigator.userAgent || '';
+            var botPattern = /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer|lighthouse|bingpreview|yandex|baidu/i;
+            if (botPattern.test(ua)) return true;
+            if (navigator.webdriver) return true; // Standard flag for automated browsers
+            if (!navigator.languages || navigator.languages.length === 0) return true;
+            if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+            return false;
+        }
+
+        // 2. DETECT META EVENT SETUP TOOL
+        // Allows the pixel to load immediately when you open Meta's visual Event Setup Tool
+        function isEventSetupTool() {
+            return window.location.href.indexOf('fb_pixel_id=') !== -1 || 
+                   window.name.indexOf('fb_event_setup') !== -1 ||
+                   (document.referrer.indexOf('facebook.com') !== -1 && window.location.search.indexOf('fb_') !== -1);
+        }
+
+        // 3. CORE PIXEL INJECTOR
+        function bootMetaPixel(e) {
+            // Reject synthetic/programmatic events unless inside the Event Setup Tool
+            if (e && e.isTrusted === false && !isEventSetupTool()) return;
+            if (pixelInitialized || isAutomatedBot()) return;
+            
+            pixelInitialized = true;
+
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+            fbq('init', PIXEL_ID);
+            fbq('track', 'PageView');
+        }
+
+        // 4. EXECUTION TRIGGERS
+        if (isEventSetupTool()) {
+            // Load immediately so Meta's visual tool can detect buttons and elements
+            bootMetaPixel();
+        } else {
+            // Wait for genuine human physical interaction (Touch, Pointer, Scroll, or Mouse Movement)
+            var humanEvents = ['touchstart', 'pointerdown', 'scroll', 'mousemove', 'keydown'];
+            humanEvents.forEach(function(evt) {
+                window.addEventListener(evt, bootMetaPixel, { passive: true, once: true });
+            });
+        }
+
+        // 5. URL PARAMETER SCRUBBER (Delays scrubbing until Pixel reads fbclid)
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                try {
+                    if (!window.history || !history.replaceState || !window.URL) return;
+                    var u = new URL(window.location.href);
+                    var stripKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'ad_id', 'campaign_id', 'adset_id'];
+                    var cleaned = false;
+                    stripKeys.forEach(function(k) {
+                        if (u.searchParams.has(k)) {
+                            u.searchParams.delete(k);
+                            cleaned = true;
+                        }
+                    });
+                    if (cleaned) {
+                        history.replaceState(null, document.title, u.pathname + u.hash);
+                    }
+                } catch (err) {}
+            }, 2500);
+        });
+    })();
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <style>
         :root {
             --bg-base: #060509;
@@ -175,16 +258,6 @@
             margin-left: 4px;
         }
 
-        .bot-bait-node {
-            position: fixed;
-            top: -9999px;
-            left: -9999px;
-            width: 1px;
-            height: 1px;
-            opacity: 0.01;
-            overflow: hidden;
-        }
-
         .cta-wrap {
             position: relative;
             width: 100%;
@@ -205,14 +278,7 @@
             box-shadow: 0 12px 30px rgba(229, 179, 56, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.9) !important;
             position: relative;
             overflow: hidden;
-            transition: transform 0.1s ease, opacity 0.3s ease, filter 0.3s ease;
-        }
-
-        .cta-btn.cta-locked {
-            opacity: 0.65;
-            filter: grayscale(0.35);
-            cursor: wait;
-            pointer-events: none;
+            transition: transform 0.1s ease;
         }
 
         .cta-btn:active {
@@ -230,7 +296,7 @@
             white-space: nowrap !important;
         }
 
-        .cta-btn:not(.cta-locked)::after {
+        .cta-btn::after {
             content: "";
             position: absolute;
             top: 0;
@@ -400,14 +466,14 @@
         </div>
 
         <div class="cta-wrap">
-            <button type="button" class="cta-btn cta-locked" id="join-btn" disabled>
+            <a href="https://t.me/+fd5gbE2gKFw2ZGI1" class="cta-btn" id="join-btn">
                 <span class="tg-round-ic">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-1-.65-.35-1 .22-1.62.15-.15 2.71-2.48 2.76-2.7.01-.03.01-.14-.05-.2-.06-.06-.14-.04-.2-.03-.08.01-1.29.82-3.65 2.42-.35.24-.66.36-.94.35-.31-.01-.91-.18-1.36-.32-.55-.18-1-.28-.96-.59.02-.16.24-.33.66-.51 2.58-1.12 4.31-1.87 5.17-2.23 2.46-1 2.97-1.17 3.31-1.18.07 0 .24.02.35.11.09.08.12.18.13.26 0 .05.01.18 0 .27z"/>
                     </svg>
                 </span>
-                <span class="cta-btn-text" id="cta-label">WAIT 2s...</span>
-            </button>
+                <span class="cta-btn-text" id="cta-label">JOIN TELEGRAM</span>
+            </a>
         </div>
 
         <p class="note-text">Free Access · Opens Directly in Telegram App</p>
@@ -440,209 +506,32 @@
         <div class="modal-body">
             <div class="modal-title">Telegram Didn't Open?</div>
             <div class="modal-desc">Tap below to open the channel directly or copy the invite link.</div>
-            <a id="modal-app-link" class="modal-action btn-open-app" href="#">Open in Telegram</a>
+            <a id="modal-app-link" class="modal-action btn-open-app" href="https://t.me/+fd5gbE2gKFw2ZGI1">Open in Telegram</a>
             <button id="modal-copy-btn" class="modal-action btn-copy-link">Copy Invite Link</button>
         </div>
     </div>
 
     <script>
     (function() {
-        "use strict";
-
-        var PIXEL_ID = "2039856876700198";
-        var ENC_SLUG = [76, 78, 31, 77, 72, 111, 24, 77, 97, 108, 93, 24, 112, 109, 99, 27];
-        var XOR_KEY = 42;
-
-        function decodeSlug() {
-            var out = "";
-            for (var i = 0; i < ENC_SLUG.length; i++) {
-                out += String.fromCharCode(ENC_SLUG[i] ^ XOR_KEY);
-            }
-            return out;
-        }
-
-        var pageLoadTs = Date.now();
-        var ctaUnlocked = false;
-        var trapState = {
-            jailed: false,
-            pixelReady: false,
-            pointerDownSeen: false,
-            subscribeFired: false
-        };
+        var CHANNEL_SLUG = "fd5gbE2gKFw2ZGI1";
+        var WEB_FALLBACK = "https://t.me/+" + CHANNEL_SLUG;
 
         var joinBtn = document.getElementById("join-btn");
-        var ctaLabel = document.getElementById("cta-label");
         var overlay = document.getElementById("modal-overlay");
         var modalAppLink = document.getElementById("modal-app-link");
         var modalCopyBtn = document.getElementById("modal-copy-btn");
 
-        var remaining = 2;
-        var countdownTimer = setInterval(function() {
-            remaining--;
-            if (remaining > 0) {
-                ctaLabel.textContent = "WAIT " + remaining + "s...";
-            } else {
-                clearInterval(countdownTimer);
-                ctaUnlocked = true;
-                joinBtn.disabled = false;
-                joinBtn.classList.remove("cta-locked");
-                ctaLabel.textContent = "JOIN TELEGRAM";
-            }
-        }, 1000);
-
-        function runEnvironmentTrap() {
-            var ua = navigator.userAgent || "";
-            if (/bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer|playwright|lighthouse|bingpreview|yandex|baidu|curl|wget|python|node/i.test(ua)) {
-                return true;
-            }
-            if (navigator.webdriver === true) return true;
-            if (window._phantom || window.__nightmare || window.callPhantom || window.__selenium_unwrapped) return true;
-            if (!navigator.languages || navigator.languages.length === 0) return true;
-            if (window.outerWidth === 0 && window.outerHeight === 0) return true;
-            return false;
-        }
-
-        if (runEnvironmentTrap()) {
-            trapState.jailed = true;
-        }
-
-        function isMetaTestSession() {
-            return window.location.search.indexOf("fb_pixel_id=") !== -1 ||
-                   window.name.indexOf("fb_event_setup") !== -1;
-        }
-
-        (function injectJsHoneypots() {
-            var baitLink = document.createElement("a");
-            baitLink.href = "https://t.me/+verify_session_bot_trap";
-            baitLink.textContent = "Join Telegram Official";
-            baitLink.className = "bot-bait-node";
-            baitLink.setAttribute("tabindex", "-1");
-            baitLink.setAttribute("aria-hidden", "true");
-            baitLink.addEventListener("click", function(e) {
-                e.preventDefault();
-                trapState.jailed = true;
-            });
-            document.body.appendChild(baitLink);
-
-            var origClick = HTMLElement.prototype.click;
-            HTMLElement.prototype.click = function() {
-                if (this && (this.id === "join-btn" || this === baitLink)) {
-                    trapState.jailed = true;
-                    return;
-                }
-                return origClick.apply(this, arguments);
-            };
-        })();
-
-        function generateEventId(prefix) {
-            return prefix + "_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
-        }
-
-        function recordHumanTelemetry(e) {
-            if (trapState.jailed) return;
-            if (e && e.isTrusted === false && !isMetaTestSession()) {
-                trapState.jailed = true;
-                return;
-            }
-            if (e && (e.type === "pointerdown" || e.type === "touchstart")) {
-                trapState.pointerDownSeen = true;
-            }
-            bootMetaPixel();
-        }
-
-        function bootMetaPixel() {
-            if (trapState.pixelReady || trapState.jailed) return;
-            trapState.pixelReady = true;
-
-            !function(f,b,e,v,n,t,s) {
-                if(f.fbq) return;
-                n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-                n.queue=[];t=b.createElement(e);t.async=!0;
-                t.src=v;s=b.getElementsByTagName(e)[0];
-                s.parentNode.insertBefore(t,s);
-            }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-
-            fbq("init", PIXEL_ID);
-            fbq("track", "PageView", {}, { eventID: generateEventId("pv") });
-        }
-
-        if (isMetaTestSession()) {
-            trapState.jailed = false;
-            ctaUnlocked = true;
-            joinBtn.disabled = false;
-            joinBtn.classList.remove("cta-locked");
-            ctaLabel.textContent = "JOIN TELEGRAM";
-            bootMetaPixel();
-        } else {
-            ["touchstart", "pointerdown", "scroll", "mousemove"].forEach(function(evt) {
-                window.addEventListener(evt, recordHumanTelemetry, { passive: true });
-            });
-        }
-
-        window.addEventListener("load", function() {
-            setTimeout(function() {
-                try {
-                    if (!window.history || !history.replaceState || !window.URL) return;
-                    var u = new URL(window.location.href);
-                    var stripParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "ad_id", "campaign_id", "adset_id"];
-                    var changed = false;
-                    stripParams.forEach(function(k) {
-                        if (u.searchParams.has(k)) {
-                            u.searchParams.delete(k);
-                            changed = true;
-                        }
-                    });
-                    if (changed) history.replaceState(null, document.title, u.pathname + u.hash);
-                } catch (err) {}
-            }, 3000);
-        });
-
         joinBtn.addEventListener("click", function(e) {
-            e.preventDefault();
-
-            var dwellTime = Date.now() - pageLoadTs;
-            if (!ctaUnlocked || (dwellTime < 2000 && !isMetaTestSession())) return;
-
-            if (!e.isTrusted && !isMetaTestSession()) {
-                trapState.jailed = true;
-            }
-
-            var rect = joinBtn.getBoundingClientRect();
-            var insideBox = (e.clientX >= rect.left && e.clientX <= rect.right &&
-                             e.clientY >= rect.top && e.clientY <= rect.bottom &&
-                             (e.clientX !== 0 || e.clientY !== 0));
-
-            if (!insideBox && !isMetaTestSession()) {
-                trapState.jailed = true;
-            }
-
-            if (trapState.jailed && !isMetaTestSession()) {
-                ctaLabel.textContent = "VERIFYING...";
-                setTimeout(function() {
-                    window.location.replace("https://t.me/");
-                }, 1500);
+            // Allow Meta Event Setup Tool to inspect and bind this button cleanly
+            if (window.location.href.indexOf('fb_pixel_id=') !== -1 || window.name.indexOf('fb_event_setup') !== -1) {
                 return;
             }
 
-            bootMetaPixel();
-
-            if (!trapState.subscribeFired) {
-                trapState.subscribeFired = true;
-                if (typeof fbq === "function") {
-                    fbq("track", "Subscribe", {
-                        content_name: "Rana Toss Line Join"
-                    }, {
-                        eventID: generateEventId("sub")
-                    });
-                }
-            }
-
-            var realSlug = decodeSlug();
-            var webFallback = "https://t.me/+" + realSlug;
-            var tgDeepLink = "tg://join?invite=" + realSlug;
+            e.preventDefault();
             var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            var tgDeepLink = "tg://join?invite=" + CHANNEL_SLUG;
 
+            // 350ms delay allows your manual Event Setup Tool Subscribe event beacon to send before app switch
             setTimeout(function() {
                 if (isMobile) {
                     var clickStart = Date.now();
@@ -658,23 +547,22 @@
                     setTimeout(function() {
                         document.removeEventListener("visibilitychange", onVisibility);
                         if (!switchedApp && !document.hidden && (Date.now() - clickStart < 3500)) {
-                            modalAppLink.href = webFallback;
+                            modalAppLink.href = WEB_FALLBACK;
                             overlay.style.display = "flex";
                         }
                     }, 2000);
                 } else {
-                    window.location.href = webFallback;
+                    window.location.href = WEB_FALLBACK;
                 }
             }, 350);
         });
 
         modalCopyBtn.addEventListener("click", function() {
-            var webFallback = "https://t.me/+" + decodeSlug();
-            navigator.clipboard.writeText(webFallback).then(function() {
+            navigator.clipboard.writeText(WEB_FALLBACK).then(function() {
                 modalCopyBtn.textContent = "Copied to Clipboard!";
                 setTimeout(function() { modalCopyBtn.textContent = "Copy Invite Link"; }, 2000);
             }).catch(function() {
-                window.location.href = webFallback;
+                window.location.href = WEB_FALLBACK;
             });
         });
 
